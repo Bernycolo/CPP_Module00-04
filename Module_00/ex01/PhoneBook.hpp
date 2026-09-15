@@ -1,17 +1,18 @@
 #ifndef PHONEBOOK_HPP
-# define PHONEBOOK_HPP
+#define PHONEBOOK_HPP
 
-# include "Contact.hpp"
+#include "Contact.hpp"
 
-class	PhoneBook
-{
-	public:
-		PhoneBook(void);
-		~PhoneBook(void);
+class PhoneBook {
+public:
+    PhoneBook(void);
+    ~PhoneBook(void);
 
-	private:
-		Contact _contacts[8];
+    Contact contacts[8];
+	int		used;
 
+	void	addContact(Contact contact);
+	void	showContact(Contact contact);
 };
 
 #endif

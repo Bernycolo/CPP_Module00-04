@@ -1,6 +1,16 @@
 #include "PhoneBook.hpp"
 
-PhoneBook::PhoneBook() {
-	std::cout << "Constructor called!" << std::endl;
-	PhoneBook::_contacts->setFirstName("pepe");
+PhoneBook::PhoneBook() : used(0)
+{
+    std::cout << "PhoneBook created!" << std::endl;
+}
+
+PhoneBook::~PhoneBook()
+{
+	std::cout << "PhoneBook eliminated!" << std::endl;
+}
+
+void	PhoneBook::addContact(Contact contact)
+{
+
 }
