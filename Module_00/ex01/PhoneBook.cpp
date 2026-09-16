@@ -1,16 +1,21 @@
 #include "PhoneBook.hpp"
 
-PhoneBook::PhoneBook() : used(0)
+PhoneBook::PhoneBook()
+    : used(0)
 {
-    std::cout << "PhoneBook created!" << std::endl;
 }
 
 PhoneBook::~PhoneBook()
 {
-	std::cout << "PhoneBook eliminated!" << std::endl;
 }
 
-void	PhoneBook::addContact(Contact contact)
+void PhoneBook::addContact(Contact contact)
 {
+    (void)contact;
+    PhoneBook::used = 1;
+}
 
+void PhoneBook::showContact(int i)
+{
+    (void)i;
 }

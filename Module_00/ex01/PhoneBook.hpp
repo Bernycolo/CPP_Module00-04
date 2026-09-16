@@ -8,11 +8,12 @@ public:
     PhoneBook(void);
     ~PhoneBook(void);
 
-    Contact contacts[8];
-	int		used;
+    void addContact(Contact contact);
+    void showContact(int i);
 
-	void	addContact(Contact contact);
-	void	showContact(Contact contact);
+private:
+    Contact contacts[8];
+    int used;
 };
 
 #endif

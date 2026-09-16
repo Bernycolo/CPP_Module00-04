@@ -4,8 +4,8 @@ Contact::Contact(void)
     : _firstName("")
     , _lastName("")
     , _nickName("")
+    , _phoneNumber("")
     , _darkestSecret("")
-    , _phoneNumber(666123456)
 {
 }
 
@@ -33,7 +33,7 @@ std::string Contact::getDarkestSecret(void) const
     return (this->_darkestSecret);
 }
 
-int Contact::getPhoneNumber(void) const
+std::string Contact::getPhoneNumber(void) const
 {
     return (this->_phoneNumber);
 }
@@ -46,7 +46,7 @@ void Contact::setFirstName(std::string name)
 
 void Contact::setLastName(std::string lastName)
 {
-    this->_firstName = lastName;
+    this->_lastName = lastName;
     return;
 }
 
@@ -62,7 +62,7 @@ void Contact::setDarkestSecret(std::string darkestSecret)
     return;
 }
 
-void Contact::setPhoneNumber(int phoneNumber)
+void Contact::setPhoneNumber(std::string phoneNumber)
 {
     this->_phoneNumber = phoneNumber;
     return;
