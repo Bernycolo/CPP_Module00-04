@@ -62,8 +62,8 @@ std::string	PhoneBook::_truncate(const std::string& str)
 
 void	PhoneBook::_printContact(Contact& contact)
 {
-	std::cout << "Firstname: " << contact.getFirstName() << std::endl;
-	std::cout << "Lastname: " << contact.getLastName() << std::endl;
+	std::cout << "First name: " << contact.getFirstName() << std::endl;
+	std::cout << "Last name: " << contact.getLastName() << std::endl;
 	std::cout << "Nickname: " << contact.getNickName() << std::endl;
 	std::cout << "Phone number: " << contact.getPhoneNumber() << std::endl;
 	std::cout << "Darkest secret: " << contact.getDarkestSecret() << std::endl;
@@ -73,9 +73,9 @@ void	PhoneBook::_addUser(Contact& contact)
 {
 	std::string data;
 
-	_getData(data, "Enter firstname: ");
+	_getData(data, "Enter first name: ");
 	contact.setFirstName(data);
-	_getData(data, "Enter lastname: ");
+	_getData(data, "Enter last name: ");
 	contact.setLastName(data);
 	_getData(data, "Enter nickname: ");
 	contact.setNickName(data);
