@@ -1,11 +1,8 @@
 #include "Contact.hpp"
 
 Contact::Contact(void)
-    : _firstName("")
-    , _lastName("")
-    , _nickName("")
-    , _phoneNumber("")
-    , _darkestSecret("")
+	: _firstName(""), _lastName(""), _nickName("")
+	, _phoneNumber(""), _darkestSecret("")
 {
 }
 
@@ -15,55 +12,50 @@ Contact::~Contact(void)
 
 std::string Contact::getFirstName(void) const
 {
-    return (this->_firstName);
+	return (_firstName);
 }
 
 std::string Contact::getLastName(void) const
 {
-    return (this->_lastName);
+	return (_lastName);
 }
 
 std::string Contact::getNickName(void) const
 {
-    return (this->_nickName);
+	return (_nickName);
 }
 
 std::string Contact::getDarkestSecret(void) const
 {
-    return (this->_darkestSecret);
+	return (_darkestSecret);
 }
 
-std::string Contact::getPhoneNumber(void) const
+std::string	Contact::getPhoneNumber(void) const
 {
-    return (this->_phoneNumber);
+	return (_phoneNumber);
 }
 
-void Contact::setFirstName(std::string name)
+void	Contact::setFirstName(std::string& name)
 {
-    this->_firstName = name;
-    return;
+	_firstName = name;
 }
 
-void Contact::setLastName(std::string lastName)
+void	Contact::setLastName(std::string& lastName)
 {
-    this->_lastName = lastName;
-    return;
+	_lastName = lastName;
 }
 
-void Contact::setNickName(std::string nickName)
+void	Contact::setNickName(std::string& nickName)
 {
-    this->_nickName = nickName;
-    return;
+	_nickName = nickName;
 }
 
-void Contact::setDarkestSecret(std::string darkestSecret)
+void	Contact::setDarkestSecret(std::string& darkestSecret)
 {
-    this->_darkestSecret = darkestSecret;
-    return;
+	_darkestSecret = darkestSecret;
 }
 
-void Contact::setPhoneNumber(std::string phoneNumber)
+void	Contact::setPhoneNumber(std::string& phoneNumber)
 {
-    this->_phoneNumber = phoneNumber;
-    return;
+	_phoneNumber = phoneNumber;
 }
