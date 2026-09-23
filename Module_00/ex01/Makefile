@@ -2,6 +2,8 @@
 NAME = phonebook
 CPP = c++
 CPPFLAGS = -Wall -Werror -Wextra -std=c++98
+INCLUDES = -I includes
+SRC_DIR = src
 OBJ_DIR = obj
 
 BLUE = \033[0;34m
@@ -18,9 +20,9 @@ all: $(NAME)
 $(OBJ_DIR):
 	@mkdir -p $(OBJ_DIR)
 
-$(OBJ_DIR)/%.o: %.cpp | $(OBJ_DIR)
+$(OBJ_DIR)/%.o: $(SRC_DIR)/%.cpp | $(OBJ_DIR)
 	@mkdir -p $(dir $@)
-	@$(CPP) $(CPPFLAGS) -c $< -o $@
+	@$(CPP) $(CPPFLAGS) $(INCLUDES) -c $< -o $@
 
 $(NAME): $(OBJ)
 	@$(CPP) $(CPPFLAGS) $(OBJ) -o $(NAME)

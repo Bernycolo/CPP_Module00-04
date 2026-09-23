@@ -130,6 +130,7 @@ void	PhoneBook::searchContact(void)
 			std::cerr << "Invalid position." << std::endl;
 			_getData(input, "Select a contact: ");
 		}
+		pos = std::atoi(input.c_str());
 	}
 	_printContact(_contacts[pos - 1]);
 }
