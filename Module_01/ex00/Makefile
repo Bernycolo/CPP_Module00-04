@@ -11,7 +11,7 @@ GREEN = \033[0;32m
 RESET = \033[0m
 
 # Files
-SRC = Zombie.cpp newZombie.cpp randomZombie.cpp main.cpp
+SRC = Zombie.cpp newZombie.cpp randomChump.cpp main.cpp
 OBJ = $(SRC:%.cpp=$(OBJ_DIR)/%.o)
 
 # Rules
