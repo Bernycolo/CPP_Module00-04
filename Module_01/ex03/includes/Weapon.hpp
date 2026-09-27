@@ -3,8 +3,8 @@
 
 # include <string>
 
-class Weapon
-{
+class Weapon {
+
 	public:
 		Weapon(const std::string& type);
 		~Weapon(void);
@@ -13,7 +13,7 @@ class Weapon
 		void				setType(const std::string& type);
 
 	private:
-		std::string	_type;
+		std::string			_type;
 
 };
  

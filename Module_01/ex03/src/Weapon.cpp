@@ -1,23 +1,20 @@
-#include "Weapon.hpp"
 #include <iostream>
+#include "Weapon.hpp"
 
-Weapon::Weapon(const std::string& weapon)
-{
+Weapon::Weapon(const std::string& weapon) {
+
 	_type = weapon;
-//	std::cout << "Weapon "<< weapon << " created!" << std::endl;
 }
 
-Weapon::~Weapon(void)
-{
-//	std::cout << "Weapon destroyed!" << std::endl;
+Weapon::~Weapon(void) {
 }
 
-const std::string&	Weapon::getType(void) const
-{
+const std::string&	Weapon::getType(void) const {
+
 	return (_type);
 }
 
-void	Weapon::setType(const std::string& type)
-{
+void				Weapon::setType(const std::string& type) {
+
 	_type = type;
 }

@@ -3,8 +3,8 @@
 
 # include <string>
 
-class Zombie
-{
+class Zombie {
+
 	public:
 		Zombie(void);
 		Zombie(std::string name);

@@ -1,11 +1,11 @@
 #ifndef HUMANB_CPP
 # define HUMANB_CPP
 
-#include <string>
+# include <string>
 # include "Weapon.hpp"
 
-class HumanB
-{
+class HumanB {
+
 	public:
 		HumanB(const std::string& name);
 		~HumanB(void);

@@ -1,5 +1,5 @@
-#include <string>
 #include <iostream>
+#include <string>
 
 int	main(void)
 {
@@ -12,7 +12,7 @@ int	main(void)
 	std::cout << "Memory address of message variable: " << &message << std::endl;
 	std::cout << "Memory address of stringPTR pointer: " << stringPTR << std::endl;
 	std::cout << "Memory address of stringREF reference: " << &stringREF << std::endl;
-	std::cout << "============================================" << std::endl;
+	std::cout << "============================================\n";
 	std::cout << "Value of message variable: " << message << std::endl;
 	std::cout << "Value of stringPTR pointer: " << *stringPTR << std::endl;
 	std::cout << "Value of stringREF reference: " << stringREF << std::endl;

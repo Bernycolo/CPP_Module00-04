@@ -1,8 +1,8 @@
-#include "Zombie.hpp"
 #include <iostream>
+#include "Zombie.hpp"
 
-Zombie *zombieHorde(int N, std::string name)
-{
+Zombie *zombieHorde(int N, std::string name) {
+
 	Zombie *horde;
 	
 	horde = new Zombie[N];
