@@ -3,8 +3,8 @@
 
 # include <string>
 
-class Contact
-{
+class Contact {
+
 	public:
 		Contact(void);
 		~Contact(void);
