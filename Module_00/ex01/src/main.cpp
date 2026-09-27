@@ -2,16 +2,15 @@
 #include <string>
 #include "PhoneBook.hpp"
 
-int	main(void)
-{
+int	main(void) {
+
 	int			exit;
 	PhoneBook	phoneBook;
 	std::string	input;
 
 	exit = 1;
 	std::cout << "Welcome to my Phonebook!" << std::endl;
-	while (exit)
-	{
+	while (exit) {
 		std::cout << "Available commands (ADD, SEARCH & EXIT)" << std::endl;
 		std::cout << "Enter a command: ";
 		std::getline(std::cin, input);
