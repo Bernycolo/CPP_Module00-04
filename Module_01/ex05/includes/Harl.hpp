@@ -18,7 +18,7 @@ class	Harl {
 			const char	*name;
 			messages	msg;
 		};
-		msgName level[4];
+		static msgName	_level[4];
 
 		void	_debug(void);
 		void	_info(void);

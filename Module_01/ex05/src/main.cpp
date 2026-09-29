@@ -6,9 +6,11 @@ int		main(int ac, char **av) {
 
 	Harl	harl;
 
-	harl.complain("DEBUG");
-	harl.complain("INFO");
-	(void)ac;
-	(void)av;
+	if (ac == 2)
+		harl.complain(av[1]);
+	else {
+		std::cerr << "Usage: ./harl_comments <DEBUG | INFO | WARNING | ERROR>\n";
+		return 1;
+	}
 	return 0;
 }

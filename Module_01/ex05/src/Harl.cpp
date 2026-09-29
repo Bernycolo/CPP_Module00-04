@@ -2,23 +2,29 @@
 #include "Harl.hpp"
 
 Harl::Harl(void) {
-
-	level[0] = &Harl::_debug;
-	msg[1] = &Harl::_info;
-	msg[2] = &Harl::_warning;
-	msg[3] = &Harl::_error;
 }
 
 Harl::~Harl(void) {
 }
 
+Harl::msgName Harl::_level[4] = {
+
+	{"DEBUG", &Harl::_debug},
+	{"INFO", &Harl::_info},
+	{"WARNING", &Harl::_warning},
+	{"ERROR", &Harl::_error}
+};
+
 void	Harl::complain(std::string level) {
 
 	for (int i = 0; i < 4; i++) {
-		if (level == )
+		if (level == _level[i].name)
+		{
+			(this->*_level[i].msg)();
+			return ;
+		}
 	}
-
-	(this->*msg[0])();
+	std::cerr << "Unknown message!\n";
 }
 
 void	Harl::_debug(void) {
