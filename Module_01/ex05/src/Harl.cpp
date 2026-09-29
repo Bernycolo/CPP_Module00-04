@@ -30,20 +30,20 @@ void	Harl::complain(std::string level) {
 void	Harl::_debug(void) {
 
 	std::cout << "I love having extra bacon for my "
-		<< "7XL-double-cheese-triple-pickle-special-ketchup burger."
+		<< "7XL-double-cheese-triple-pickle-special-ketchup burger.\n"
 		<< " I really do!\n";
 }
 
 void	Harl::_info(void) {
 
-	std::cout << "I cannot believe adding extra bacon costs more money."
+	std::cout << "I cannot believe adding extra bacon costs more money.\n"
 		<< " You didn’t put enough bacon in my burger! If you did, "
 		<< "I wouldn’t be asking for more!\n";
 }
 
 void	Harl::_warning(void) {
 
-	std::cout << "I think I deserve to have some extra bacon for free. "
+	std::cout << "I think I deserve to have some extra bacon for free.\n"
 		<< "I’ve been coming for years, whereas you started working here "
 		<< "just last month.\n";
 }
