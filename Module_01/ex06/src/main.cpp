@@ -8,19 +8,19 @@ int		main(int ac, char **av) {
 
 	if (ac == 2 && av[1][0] != '\0') {
 		switch (harl.filter(av[1])) {
-			case Harl::DEBUG: {
+			case 0: {
 				std::cout << "[ DEBUG ]\n";
 				harl.complain("DEBUG");
 			}
-			case Harl::INFO: {
+			case 1: {
 				std::cout << "[ INFO ]\n";
 				harl.complain("INFO");
 			}
-			case Harl::WARNING: {
+			case 2: {
 				std::cout << "[ WARNING ]\n";
 				harl.complain("WARNING");
 			}
-			case Harl::ERROR: {
+			case 3: {
 				std::cout << "[ ERROR ]\n";
 				harl.complain("ERROR");
 				break;
@@ -29,8 +29,7 @@ int		main(int ac, char **av) {
 				std::cerr << "[ Probably complaining about"
 					<< " insignificant problems ]\n";
 		}
-	}
-	else {
+	}	else {
 		std::cerr << "Usage: ./harlFilter < DEBUG | INFO | WARNING | ERROR >\n";
 		return 1;
 	}

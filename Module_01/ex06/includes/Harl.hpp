@@ -7,19 +7,12 @@ class	Harl {
 
 	public:
 		typedef void (Harl::*messages)(void);
-		typedef enum e_levels {
-			DEBUG,
-			INFO,
-			WARNING,
-			ERROR,
-			INVALID
-		}	t_levels;
 
 		Harl(void);
 		~Harl(void);
 
 		void	complain(std::string level);
-		t_levels	filter(std::string level);
+		int		filter(std::string level);
 
 	private:
 		struct msgName {
