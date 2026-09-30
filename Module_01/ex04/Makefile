@@ -2,7 +2,6 @@
 NAME = replace
 CPP = c++
 CPPFLAGS = -Wall -Werror -Wextra -std=c++98 -g
-OBJ_DIR = obj
 
 BLUE = \033[0;34m
 GREEN = \033[0;32m
@@ -10,16 +9,12 @@ RESET = \033[0m
 
 # Files
 SRC = main.cpp
-OBJ = $(SRC:%.cpp=$(OBJ_DIR)/%.o)
+OBJ = $(SRC:%.cpp=%.o)
 
 # Rules
 all: $(NAME)
 
-$(OBJ_DIR):
-	@mkdir -p $(OBJ_DIR)
-
-$(OBJ_DIR)/%.o: %.cpp | $(OBJ_DIR)
-	@mkdir -p $(dir $@)
+%.o: %.cpp
 	@$(CPP) $(CPPFLAGS) -c $< -o $@
 
 $(NAME): $(OBJ)
@@ -28,7 +23,7 @@ $(NAME): $(OBJ)
 
 # Other rules
 clean:
-	@rm -rf $(OBJ_DIR)
+	@rm -rf $(OBJ)
 	@printf "$(GREEN)✓$(RESET) Obj files cleaned.\n"
 
 fclean: clean

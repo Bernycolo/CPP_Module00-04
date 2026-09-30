@@ -14,8 +14,7 @@ OBJ = $(SRC:%.cpp=%.o)
 # Rules
 all: $(NAME)
 
-%.o: %.cpp | $(OBJ_DIR)
-	@mkdir -p $(dir $@)
+%.o: %.cpp
 	@$(CPP) $(CPPFLAGS) -c $< -o $@
 
 $(NAME): $(OBJ)
