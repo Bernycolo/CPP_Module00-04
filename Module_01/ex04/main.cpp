@@ -16,7 +16,8 @@ void	replaceText(std::string& str, const std::string& text,
 
 int		main(int ac, char **av) {
 
-	if (ac == 4) {
+	if (ac == 4 && av[1][0] != '\0'
+		&& av[2][0] != '\0') {
 		std::string	ofsname = av[1];
 		std::string	text = av[2];
 		std::string	new_text = av[3];
