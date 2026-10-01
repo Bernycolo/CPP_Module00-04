@@ -13,6 +13,10 @@ RESET = \033[0m
 # Files
 SRC = Fixed.cpp main.cpp
 OBJ = $(SRC:%.cpp=$(OBJ_DIR)/%.o)
+DEPFLAGS = -MMD -MP
+DEP = $(OBJ:.o=.d)
+
+-include $(DEP)
 
 # Rules
 all: $(NAME)
@@ -22,7 +26,7 @@ $(OBJ_DIR):
 
 $(OBJ_DIR)/%.o: $(SRC_DIR)/%.cpp | $(OBJ_DIR)
 	@mkdir -p $(dir $@)
-	@$(CPP) $(CPPFLAGS) $(INCLUDES) -c $< -o $@
+	@$(CPP) $(CPPFLAGS) $(DEPFLAGS) $(INCLUDES) -c $< -o $@
 
 $(NAME): $(OBJ)
 	@$(CPP) $(CPPFLAGS) $(OBJ) -o $(NAME)
