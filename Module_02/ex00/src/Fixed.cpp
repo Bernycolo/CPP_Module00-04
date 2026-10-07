@@ -6,16 +6,16 @@ Fixed::Fixed(void): _fixedPoint(0) {
 	std::cout << "Default constructor called\n";
 }
 
-Fixed::Fixed(const Fixed& fix) {
+Fixed::Fixed(const Fixed& fixed) {
 
-	_fixedPoint = fix._fixedPoint;
+	_fixedPoint = fixed._fixedPoint;
 	std::cout << "Copy constructor called\n";
 }
 
-Fixed& Fixed::operator=(const Fixed& fix) {
+Fixed& Fixed::operator=(const Fixed& fixed) {
 
-	if (this != &fix)
-		_fixedPoint = fix._fixedPoint;
+	if (this != &fixed)
+		_fixedPoint = fixed._fixedPoint;
 	std::cout << "Copy assignment operator called\n";
 	return (*this);
 }
