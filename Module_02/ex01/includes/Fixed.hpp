@@ -23,6 +23,6 @@ class	Fixed {
 		
 	};
 
-	std::ostream& operator<<(std::ostream& os, const Fixed& fix);
+	std::ostream& operator<<(std::ostream& os, const Fixed& fixed);
 
 #endif
