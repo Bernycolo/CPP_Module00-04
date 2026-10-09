@@ -12,19 +12,17 @@ class	Fixed {
 		Fixed(const int nb);
 		Fixed(const float nb);
 		~Fixed(void);
-		
+
 		int		getRawBits(void) const;
 		void	setRawBits(int const raw);
 		float	toFloat(void) const;
 		int		toInt(void) const;
-		
-		
+
 		private:
 		int					_fixedPoint;
 		const static int	_fractionalBits = 8;
-		
-	};
+};
 
-	std::ostream& operator<<(std::ostream& os, const Fixed& fixed);
+std::ostream& operator<<(std::ostream& os, const Fixed& fixed);
 
 #endif

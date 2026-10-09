@@ -33,9 +33,8 @@ int		Fixed::getRawBits(void) const {
 
 void	Fixed::setRawBits(int const raw) {
 
-
 	_fixedPoint = raw;
-	std::cout << "setRawBits member function called\n" ;
+	std::cout << "setRawBits member function called\n";
 }
 
 Fixed::Fixed(const int nb) {
