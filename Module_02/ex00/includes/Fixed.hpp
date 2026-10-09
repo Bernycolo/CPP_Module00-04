@@ -15,7 +15,6 @@ class	Fixed {
 	private:
 		int					_fixedPoint;
 		const static int	_fractionalBits = 8;
-
 };
 
 #endif
