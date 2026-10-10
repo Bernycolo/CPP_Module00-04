@@ -22,6 +22,15 @@ Point&	Point::operator=(const Point& point) {
 	return *this;		
 }
 
+Point	Point::operator-(const Point& point) const {
+
+	float	x = _x.toFloat() - point._x.toFloat();
+	float	y = _y.toFloat() - point._y.toFloat();
+	Point	sub(x ,y);
+
+	return sub;
+}
+
 Fixed	Point::getX(void) const {
 
 	return _x;

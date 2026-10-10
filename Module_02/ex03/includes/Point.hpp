@@ -12,6 +12,8 @@ class	Point {
 		Point& operator=(const Point& point);
 		~Point(void);
 
+		Point	operator-(const Point& point) const;
+
 		Fixed	getX(void) const;
 		Fixed	getY(void) const;
 
@@ -21,6 +23,5 @@ class	Point {
 };
 
 bool	bsp( Point const a, Point const b, Point const c, Point const point);
-
 
 #endif
