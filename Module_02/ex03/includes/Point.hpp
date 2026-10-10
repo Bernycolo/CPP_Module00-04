@@ -6,22 +6,22 @@
 class	Point {
 
 	public:
-		Point(void);
-		Point(const float x, const float y);
-		Point(const Point& point);
-		Point& operator=(const Point& point);
-		~Point(void);
+		Point( void );
+		Point( const float x, const float y );
+		Point( const Point& point );
+		Point&	operator =( const Point& point );
+		~Point( void );
 
-		Point	operator-(const Point& point) const;
+		Point	operator -( const Point& point ) const;
 
-		Fixed	getX(void) const;
-		Fixed	getY(void) const;
+		Fixed	getX( void ) const;
+		Fixed	getY( void ) const;
 
 	private:
 		const Fixed	_x;
 		const Fixed	_y;
 };
 
-bool	bsp( Point const a, Point const b, Point const c, Point const point);
+bool	bsp( Point const a, Point const b, Point const c, Point const point );
 
 #endif

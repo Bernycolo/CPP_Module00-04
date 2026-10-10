@@ -1,14 +1,14 @@
 #include <iostream>
 #include "Point.hpp"
 
-int	main(void) {
+int	main( void ) {
 
-	Point	pointA(100.0, 100.0);
-	Point	pointB(300.0, 100.0);
-	Point	pointC(200.0, 300.0);
-	Point	point(110, 100.8);
+	Point	pointA( 100.0, 100.0 );
+	Point	pointB( 300.0, 100.0 );
+	Point	pointC( 200.0, 300.0 );
+	Point	point( 110, 100.8 );
 
-	if (bsp(pointA, pointB, pointC, point))
+	if ( bsp( pointA, pointB, pointC, point ) )
 		std::cout << "The point is inside the triangle\n";
 	else
 		std::cout << "The point is not inside the triangle\n";

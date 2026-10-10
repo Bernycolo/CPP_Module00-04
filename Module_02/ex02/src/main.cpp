@@ -1,18 +1,8 @@
 #include <iostream>
 #include "Fixed.hpp"
 
-int	main(void) {
-/*
-	Fixed	a;
-	Fixed	b;
+int	main( void ) {
 
-	a = 3.1f;
-	b = 2.0f;
-	std::cout << a << " + " << b << " = " << a + b << std::endl;
-	std::cout << a << " - " << b << " = " << a - b << std::endl;
-	std::cout << a << " * " << b << " = " << a * b << std::endl;
-	std::cout << a << " / " << b << " = " << a / b << std::endl;
-*/
 	Fixed		a;
 	Fixed const	b( Fixed( 5.05f ) * Fixed( 2 ) );
 
