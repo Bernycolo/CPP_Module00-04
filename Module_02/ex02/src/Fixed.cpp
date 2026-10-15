@@ -13,7 +13,7 @@ Fixed::Fixed( const Fixed& fixed ) {
 	*this = fixed;
 }
 
-Fixed& 			Fixed::operator = ( const Fixed& fixed ) {
+Fixed& 			Fixed::operator =( const Fixed& fixed ) {
 
 	if ( this != &fixed )
 		_fixedPoint = fixed._fixedPoint;
@@ -60,7 +60,7 @@ int				Fixed::toInt( void ) const {
 	return ( _fixedPoint >> _fractionalBits );
 }
 
-std::ostream&	operator << ( std::ostream& os, const Fixed& fixed ) {
+std::ostream&	operator <<( std::ostream& os, const Fixed& fixed ) {
 
 	os << fixed.toFloat();
 	return os;
