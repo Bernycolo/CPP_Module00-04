@@ -48,12 +48,15 @@ void	ClapTrap::attack( const std::string& target ) {
 
 void	ClapTrap::takeDamage( unsigned int amount ) {
 
-	if ((_energy - amount) > 0)
+	if ((_energy - amount) > 0) {
 		_energy -= amount;
-	else
+		std::cout << "ClapTrap " << _name << " take " << amount
+			<< " points of damage!\n";
+	}
+	else {
 		_energy = 0;
-	std::cout << "ClapTrap " << _name << " take " << amount
-		<< " points of damage!\n";
+		std::cout << "ClapTrap " << _name << " is dead.";
+	}
 }
 
 void	ClapTrap::beRepaired( unsigned int amount ) {
