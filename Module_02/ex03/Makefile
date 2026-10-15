@@ -16,8 +16,6 @@ OBJ = $(SRC:%.cpp=$(OBJ_DIR)/%.o)
 DEPFLAGS = -MMD -MP
 DEP = $(OBJ:.o=.d)
 
--include $(DEP)
-
 # Rules
 all: $(NAME)
 
@@ -42,5 +40,7 @@ fclean: clean
 	@printf "$(GREEN)✓$(RESET) All executables removed.\n"
 
 re: fclean all
+
+-include $(DEP)
 
 .PHONY: all clean fclean re
