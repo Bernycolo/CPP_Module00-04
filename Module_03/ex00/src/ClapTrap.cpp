@@ -1,6 +1,7 @@
 #include <iostream>
 #include "ClapTrap.hpp"
 
+/*				Constructors				*/
 ClapTrap::ClapTrap( void ) {
 
 	std::cout << "ClapTrap " << _name << " object created\n";
@@ -24,7 +25,8 @@ ClapTrap::ClapTrap( const ClapTrap& clapTrap ) {
 	std::cout << "ClapTrap " << _name << " object copy created\n";
 }
 
-ClapTrap& ClapTrap::operator=( const ClapTrap& clapTrap ) {
+/*				Overload operators			*/
+ClapTrap& 			ClapTrap::operator=( const ClapTrap& clapTrap ) {
 
 	if ( this != &clapTrap ) {
 		_name = clapTrap._name;
@@ -35,18 +37,26 @@ ClapTrap& ClapTrap::operator=( const ClapTrap& clapTrap ) {
 	return *this;
 }
 
+/*				  Destructor				*/
 ClapTrap::~ClapTrap( void ) {
 
 	std::cout << "ClapTrap " << _name << " object has died\n";
 }
 
-void	ClapTrap::attack( const std::string& target ) {
+/*					Getters					*/
+const unsigned int&	ClapTrap::getAttackDamage( void ) const {
+
+	return _attackDamage;
+}
+
+/*				Member functions			*/
+void				ClapTrap::attack( const std::string& target ) {
 
 	std::cout << "ClapTrap " << _name << " attacks " << target
 		<< ", causing " << _attackDamage << " points of damage!\n";
 }
 
-void	ClapTrap::takeDamage( unsigned int amount ) {
+void				ClapTrap::takeDamage( unsigned int amount ) {
 
 	if ((_energy - amount) > 0) {
 		_energy -= amount;
@@ -59,7 +69,7 @@ void	ClapTrap::takeDamage( unsigned int amount ) {
 	}
 }
 
-void	ClapTrap::beRepaired( unsigned int amount ) {
+void				ClapTrap::beRepaired( unsigned int amount ) {
 
 	if ((_energy - amount) < 10)
 		_energy += amount;

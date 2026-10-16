@@ -6,8 +6,8 @@ int	main( void ) {
 	ClapTrap	gamerTwo("José");
 
 	gamerOne.attack( "José" );
-	gamerTwo.takeDamage( 3 );
+	gamerTwo.takeDamage( gamerOne.getAttackDamage() );
 	gamerTwo.attack( "Pepe" );
-	gamerOne.takeDamage( 2 );
+	gamerOne.takeDamage( gamerTwo.getAttackDamage() );
 	return 0;
 }
