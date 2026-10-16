@@ -12,6 +12,7 @@ class	ClapTrap {
 		ClapTrap& operator =( const ClapTrap& clapTrap);
 		~ClapTrap( void );
 
+		const std::string&	getName( void ) const;
 		const unsigned int&	getAttackDamage( void ) const;
 
 		void				attack( const std::string& target );
@@ -19,10 +20,13 @@ class	ClapTrap {
 		void				beRepaired( unsigned int amount );
 
 	private:
-		std::string		_name;
-		unsigned int	_hitPoints;
-		unsigned int	_energy;
-		unsigned int	_attackDamage;
+		std::string					_name;
+		unsigned int				_hitPoints;
+		unsigned int				_energy;
+		unsigned int				_attackDamage;
+		static const std::string	_names[15];
+
+		std::string		_randomName( void ) const;
 };
 
 #endif

@@ -4,10 +4,12 @@ int	main( void ) {
 
 	ClapTrap	gamerOne("Pepe");
 	ClapTrap	gamerTwo("José");
+	ClapTrap	gamerThree;
 
-	gamerOne.attack( "José" );
+	gamerOne.attack( gamerTwo.getName() );
 	gamerTwo.takeDamage( gamerOne.getAttackDamage() );
-	gamerTwo.attack( "Pepe" );
+	gamerTwo.attack( gamerOne.getName() );
 	gamerOne.takeDamage( gamerTwo.getAttackDamage() );
+	gamerThree.attack( gamerOne.getName() );
 	return 0;
 }
