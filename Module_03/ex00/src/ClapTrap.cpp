@@ -58,8 +58,8 @@ ClapTrap& 			ClapTrap::operator =( const ClapTrap& clapTrap ) {
 }
 
 std::ostream&	operator <<( std::ostream& os, ClapTrap& clapTrap ) {
-	os << "Name: " << clapTrap.getName() << "\nLife: "
-		<< clapTrap.getHitPoints() << "\nEnergy: " << clapTrap.getEnergy()
+	os << "Name:\t" << clapTrap.getName() << "\nLife:\t"
+		<< clapTrap.getHitPoints() << "\nEnergy:\t" << clapTrap.getEnergy()
 		<< std::endl;
 	return os;
 }
