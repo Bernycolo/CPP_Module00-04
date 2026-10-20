@@ -45,7 +45,7 @@ re: fclean all
 
 asan: fclean
 	@printf "$(BLUE)Compiling with AddressSanitizer...$(RESET)\n"
-	@$(MAKE) --no-print-directory all CFLAGS="$(CFLAGS) -fsanitize=address"
+	@$(MAKE) --no-print-directory all CFLAGS="$(CPPFLAGS) -fsanitize=address"
 	@printf "$(GREEN)✓ Compiled with Asan. Run ./$(NAME) to test.$(RESET)\n"
 
 .PHONY: all clean fclean re

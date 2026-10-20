@@ -15,6 +15,7 @@ const std::string	ClapTrap::_names[15] = {
 ClapTrap::ClapTrap( void ) {
 
 	static bool	seeded = false;
+
 	if (!seeded) {
 		std::srand(static_cast<unsigned int>(std::time(0)));
 		seeded = true;
@@ -45,7 +46,7 @@ ClapTrap::ClapTrap( const ClapTrap& clapTrap ) {
 }
 
 /*				Overload operators			*/
-ClapTrap& 			ClapTrap::operator=( const ClapTrap& clapTrap ) {
+ClapTrap& 			ClapTrap::operator =( const ClapTrap& clapTrap ) {
 
 	if ( this != &clapTrap ) {
 		_name = clapTrap._name;
@@ -56,10 +57,17 @@ ClapTrap& 			ClapTrap::operator=( const ClapTrap& clapTrap ) {
 	return *this;
 }
 
+std::ostream&	operator <<( std::ostream& os, ClapTrap& clapTrap ) {
+	os << "Name: " << clapTrap.getName() << "\nLife: "
+		<< clapTrap.getHitPoints() << "\nEnergy: " << clapTrap.getEnergy()
+		<< std::endl;
+	return os;
+}
+
 /*				  Destructor				*/
 ClapTrap::~ClapTrap( void ) {
 
-	std::cout << "ClapTrap " << _name << " object was destoyed\n";
+	std::cout << "ClapTrap " << _name << " object was destroyed\n";
 }
 
 /*					Getters					*/
@@ -68,15 +76,35 @@ const std::string&		ClapTrap::getName( void ) const {
 	return _name;
 }
 
+const unsigned int&		ClapTrap::getHitPoints( void ) const {
+
+	return _hitPoints;
+}
+
+const unsigned int&		ClapTrap::getEnergy( void ) const {
+
+	return _energy;
+}
+
 const unsigned int&	ClapTrap::getAttackDamage( void ) const {
 
 	return _attackDamage;
 }
 
+/*					Setters					*/
+void				ClapTrap::setAttackDamage( unsigned int attackDamage ) {
+
+	_attackDamage = attackDamage;
+}
+
 /*				Member functions			*/
 void				ClapTrap::attack( const std::string& target ) {
 
-	if (_energy > 0) {
+	if ( _hitPoints == 0 ) {
+		std::cout << "ClapTrap " << _name << " is dead, he can't attack!\n";
+		return ;
+	}
+	if ( _energy > 0 ) {
 		--_energy;
 		std::cout << "ClapTrap " << _name << " attacks " << target
 			<< ", causing " << _attackDamage << " points of damage!\n";
@@ -87,30 +115,35 @@ void				ClapTrap::attack( const std::string& target ) {
 
 void				ClapTrap::takeDamage( unsigned int amount ) {
 
-	if ((_energy - amount) > 0) {
-		_energy -= amount;
-		std::cout << "ClapTrap " << _name << " take " << amount
+	if ( amount < _hitPoints ) {
+		_hitPoints -= amount;
+		std::cout << "ClapTrap " << _name << " takes " << amount
 			<< " points of damage!\n";
 	}
 	else {
+		_hitPoints = 0;
 		_energy = 0;
-		std::cout << "ClapTrap " << _name << " is dead.";
+		std::cout << "ClapTrap " << _name << " is dead.\n";
 	}
 }
 
 void				ClapTrap::beRepaired( unsigned int amount ) {
 
-	if (_energy > 0) {
+	if ( _hitPoints == 0 ) {
+		std::cout << "ClapTrap " << _name << " is dead, he can't be repaired!\n";
+		return ;
+	}
+	if ( _energy > 0 ) {
 		--_energy;
-		if ((_hitPoints - amount) < 10)
-			_hitPoints += amount;
+		if ( amount > 10 - _hitPoints )
+			_hitPoints = 10;			
 		else
-			_hitPoints = 10;
+			_hitPoints += amount;
 		std::cout << "ClapTrap " << _name << " regains " << amount
-			<< " points of energy!\n";
+			<< " hit points!\n";
 	}
 	else
-		std::cout << "doesn’t have enough energy to br repaired!\n";
+		std::cout << "doesn’t have enough energy to be repaired!\n";
 }
 
 std::string			ClapTrap::_randomName( void ) const {
