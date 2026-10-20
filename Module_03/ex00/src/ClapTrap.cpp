@@ -12,7 +12,10 @@ const std::string	ClapTrap::_names[15] = {
 };
 
 /*				Constructors				*/
-ClapTrap::ClapTrap( void ) {
+ClapTrap::ClapTrap( void ):
+	_hitPoints( 10 ),
+	_energy( 10 ),
+	_attackDamage( 0 ) {
 
 	static bool	seeded = false;
 
@@ -21,18 +24,15 @@ ClapTrap::ClapTrap( void ) {
 		seeded = true;
 	}
 	_name = _randomName();
-	_hitPoints = 10;
-	_energy = 10;
-	_attackDamage = 0;
 	std::cout << "ClapTrap " << _name << " object created\n";
 }
 
-ClapTrap::ClapTrap( std::string name ) {
+ClapTrap::ClapTrap( std::string name ):
+	_name( name ),
+	_hitPoints( 10 ),
+	_energy( 10 ),
+	_attackDamage( 0 ) {
 
-	_name = name;
-	_hitPoints = 10;
-	_energy = 10;
-	_attackDamage = 0;
 	std::cout << "ClapTrap " << _name << " object created\n";
 }
 
@@ -110,7 +110,8 @@ void				ClapTrap::attack( const std::string& target ) {
 			<< ", causing " << _attackDamage << " points of damage!\n";
 	}
 	else
-		std::cout << "doesn’t have enough energy to attack!\n";
+		std::cout << "ClapTrap " << _name
+			<< " doesn’t have enough energy to attack!\n";
 }
 
 void				ClapTrap::takeDamage( unsigned int amount ) {
@@ -143,7 +144,8 @@ void				ClapTrap::beRepaired( unsigned int amount ) {
 			<< " hit points!\n";
 	}
 	else
-		std::cout << "doesn’t have enough energy to be repaired!\n";
+		std::cout << "ClapTrap " << _name
+			<< " doesn’t have enough energy to be repaired!\n";
 }
 
 std::string			ClapTrap::_randomName( void ) const {
