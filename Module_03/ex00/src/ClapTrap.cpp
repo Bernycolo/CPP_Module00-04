@@ -57,7 +57,7 @@ ClapTrap& 			ClapTrap::operator =( const ClapTrap& clapTrap ) {
 	return *this;
 }
 
-std::ostream&	operator <<( std::ostream& os, ClapTrap& clapTrap ) {
+std::ostream&	operator <<( std::ostream& os, const ClapTrap& clapTrap ) {
 	os << "Name:\t" << clapTrap.getName() << "\nLife:\t"
 		<< clapTrap.getHitPoints() << "\nEnergy:\t" << clapTrap.getEnergy()
 		<< std::endl;
