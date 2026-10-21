@@ -38,13 +38,13 @@ ClapTrap::ClapTrap( std::string name ):
 	std::cout << "ClapTrap " << _name << " object created\n";
 }
 
-ClapTrap::ClapTrap( const ClapTrap& clapTrap ) {
+ClapTrap::ClapTrap( const ClapTrap& clapTrap ):
+	_name( clapTrap._name ),
+	_hitPoints( clapTrap._hitPoints ),
+	_energy( clapTrap._energy ),
+	_attackDamage( clapTrap._attackDamage ),
+	_maxHitPoints( clapTrap._maxHitPoints ) {
 
-	_name = clapTrap._name;
-	_hitPoints = clapTrap._hitPoints;
-	_energy = clapTrap._energy;
-	_attackDamage = clapTrap._attackDamage;
-	_maxHitPoints = clapTrap._maxHitPoints;
 	std::cout << "ClapTrap " << _name << " object copy created\n";
 }
 
@@ -140,8 +140,10 @@ void				ClapTrap::beRepaired( unsigned int amount ) {
 	}
 	if ( _energy > 0 ) {
 		--_energy;
-		if ( amount > _maxHitPoints - _hitPoints )
-			_hitPoints = _maxHitPoints;			
+		if ( amount > _maxHitPoints - _hitPoints ) {
+			amount = _maxHitPoints - _hitPoints;
+			_hitPoints = _maxHitPoints;
+		}
 		else
 			_hitPoints += amount;
 		std::cout << "ClapTrap " << _name << " regains " << amount
