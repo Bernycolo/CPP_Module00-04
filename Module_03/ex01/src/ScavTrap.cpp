@@ -7,6 +7,7 @@ ScavTrap::ScavTrap( void )
 	_hitPoints = 100;
 	_energy = 50;
 	_attackDamage = 20;
+	_maxHitPoints = 100;
 	std::cout << "ScavTrap " << _name << " object created!\n";
 }
 
@@ -16,6 +17,7 @@ ScavTrap::ScavTrap( std::string name )
 	_hitPoints = 100;
 	_energy = 50;
 	_attackDamage = 20;
+	_maxHitPoints = 100;
 	std::cout << "ScavTrap " << _name << " object created!\n";
 }
 
@@ -28,12 +30,8 @@ ScavTrap::ScavTrap( const ScavTrap& scavTrap )
 /*				Overload operators			*/
 ScavTrap&	ScavTrap::operator =( const ScavTrap& scavTrap ) {
 
-	if ( this != &scavTrap ) {
-		_name = scavTrap._name;
-		_hitPoints = scavTrap._hitPoints;
-		_energy = scavTrap._energy;
-		_attackDamage = scavTrap._attackDamage;
-	}
+	if ( this != &scavTrap )
+		ClapTrap::operator =( scavTrap );
 	return *this;
 }
 
@@ -58,26 +56,6 @@ void		ScavTrap::attack( const std::string& target ) {
 	else
 		std::cout << "ScavTrap " << _name
 			<< " doesn’t have enough energy to attack!\n";
-}
-
-void		ScavTrap::beRepaired( unsigned int amount ) {
-
-	if ( _hitPoints == 0 ) {
-		std::cout << "ScavTrap " << _name << " is dead, he can't be repaired!\n";
-		return ;
-	}
-	if ( _energy > 0 ) {
-		--_energy;
-		if ( amount > 100 - _hitPoints )
-			_hitPoints = 100;			
-		else
-			_hitPoints += amount;
-		std::cout << "ScavTrap " << _name << " regains " << amount
-			<< " hit points!\n";
-	}
-	else
-		std::cout << "ScavTrap " << _name
-			<< " doesn’t have enough energy to be repaired!\n";
 }
 
 void		ScavTrap::guardGate( void ) {

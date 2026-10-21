@@ -27,7 +27,7 @@ int	main( void ) {
 	gamerThree.takeDamage( gamerFour.getAttackDamage() );
 	gamerFive.attack( gamerFour.getName() );
 	gamerFour.takeDamage( gamerFive.getAttackDamage() );
-	gamerFour.beRepaired( 3 );
+	gamerFour.beRepaired( 30 );
 	std::cout << gamerOne << gamerTwo << gamerThree << gamerFour
 		<< gamerFive;
 	return 0;

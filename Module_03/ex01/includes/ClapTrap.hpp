@@ -9,8 +9,8 @@ class	ClapTrap {
 	public:
 		ClapTrap( void );
 		ClapTrap( std::string name );
-		ClapTrap( const ClapTrap& clapTrap);
-		ClapTrap& operator =( const ClapTrap& clapTrap);
+		ClapTrap( const ClapTrap& clapTrap );
+		ClapTrap& operator =( const ClapTrap& clapTrap );
 		~ClapTrap( void );
 
 		const std::string&	getName( void ) const;
@@ -29,9 +29,11 @@ class	ClapTrap {
 		unsigned int				_hitPoints;
 		unsigned int				_energy;
 		unsigned int				_attackDamage;
-		static const std::string	_names[15];
+		unsigned int				_maxHitPoints;
 
-		std::string		_randomName( void ) const;
+		static const std::string	_names[ 15 ];
+
+		std::string			_randomName( void ) const;
 };
 
 std::ostream&	operator <<( std::ostream& os, const ClapTrap& clapTrap );
