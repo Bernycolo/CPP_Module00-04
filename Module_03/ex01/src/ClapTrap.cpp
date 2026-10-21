@@ -42,8 +42,8 @@ ClapTrap::ClapTrap( const ClapTrap& clapTrap ):
 	_name( clapTrap._name ),
 	_hitPoints( clapTrap._hitPoints ),
 	_energy( clapTrap._energy ),
-	_attackDamage ( clapTrap._attackDamage ),
-	_maxHitPoints ( clapTrap._maxHitPoints ) {
+	_attackDamage( clapTrap._attackDamage ),
+	_maxHitPoints( clapTrap._maxHitPoints ) {
 
 	std::cout << "ClapTrap " << _name << " object copy created\n";
 }
