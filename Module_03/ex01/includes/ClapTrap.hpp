@@ -34,6 +34,6 @@ class	ClapTrap {
 		std::string		_randomName( void ) const;
 };
 
-std::ostream&	operator <<( std::ostream& os, ClapTrap& clapTrap );
+std::ostream&	operator <<( std::ostream& os, const ClapTrap& clapTrap );
 
 #endif

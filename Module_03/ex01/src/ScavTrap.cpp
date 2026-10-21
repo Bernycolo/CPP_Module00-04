@@ -82,5 +82,5 @@ void		ScavTrap::beRepaired( unsigned int amount ) {
 
 void		ScavTrap::guardGate( void ) {
 
-	std::cout << "ScavTrap " << _name << " is now in Gate keeper mode.\n";
+	std::cout << "ScavTrap " << _name << " is now in gate keeper mode.\n";
 }
