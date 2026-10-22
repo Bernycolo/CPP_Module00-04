@@ -1,29 +1,49 @@
 #include "FragTrap.hpp"
 
 /*				Constructors				*/
-FlagTrap::FlagTrap( void ) {
+FragTrap::FragTrap( void )
+	: ClapTrap() {
 
+	_hitPoints = 100;
+	_energy = 100;
+	_attackDamage = 30;
+	_maxHitPoints = 100;
+	std::cout << "FragTrap " << _name << " object created\n";
 }
 
-FlagTrap::FlagTrap( std::string name ) {
+FragTrap::FragTrap( std::string name )
+	: ClapTrap( name ) {
 
+	_hitPoints = 100;
+	_energy = 100;
+	_attackDamage = 30;
+	_maxHitPoints = 100;
+	std::cout << "FragTrap " << _name << " object created\n";
 }
 
-FlagTrap::FlagTrap( const FlagTrap& flafTrap ) {
+FragTrap::FragTrap( const FragTrap& fragTrap )
+	: ClapTrap( fragTrap ) {
 
+	std::cout << "FragTrap " << _name << " object copy created\n";
 }
 
 /*				Overload operators			*/
-FlagTrap&	FlagTrap::operator =( const FlagTrap& flagTrap) {
+FragTrap&	FragTrap::operator =( const FragTrap& fragTrap ) {
 
+	if ( this != &fragTrap )
+		ClapTrap::operator=( fragTrap );
+	return *this;
 }
 
 /*				Destructor					*/
-FlagTrap::~FlagTrap( void ) {
-
+FragTrap::~FragTrap( void ) {
+	
+	std::cout << "FragTrap " << _name << " object was destroyed\n";
 }
 
 /*				Member functions			*/
-void		FlagTrap::highFiveGuys( void ) {
-
+void		FragTrap::highFiveGuys( void ) {
+	
+	if ( _hitPoints > 0 )
+		std::cout << "Guys, give me five!\n";
 }

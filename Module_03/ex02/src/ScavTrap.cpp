@@ -8,23 +8,23 @@ ScavTrap::ScavTrap( void )
 	_energy = 50;
 	_attackDamage = 20;
 	_maxHitPoints = 100;
-	std::cout << "ScavTrap " << _name << " object created!\n";
+	std::cout << "ScavTrap " << _name << " object created\n";
 }
 
 ScavTrap::ScavTrap( std::string name )
-	: ClapTrap ( name ) {
+	: ClapTrap( name ) {
 
 	_hitPoints = 100;
 	_energy = 50;
 	_attackDamage = 20;
 	_maxHitPoints = 100;
-	std::cout << "ScavTrap " << _name << " object created!\n";
+	std::cout << "ScavTrap " << _name << " object created\n";
 }
 
 ScavTrap::ScavTrap( const ScavTrap& scavTrap )
 	: ClapTrap( scavTrap ) {
 
-	std::cout << "ScavTrap " << _name << " object copy created!\n";
+	std::cout << "ScavTrap " << _name << " object copy created\n";
 }
 
 /*				Overload operators			*/
@@ -38,7 +38,7 @@ ScavTrap&	ScavTrap::operator =( const ScavTrap& scavTrap ) {
 /*				Destructors					*/
 ScavTrap::~ScavTrap( void ) {
 
-	std::cout << "ScavTrap " << _name << " object destroyed!\n";
+	std::cout << "ScavTrap " << _name << " object was destroyed\n";
 }
 
 /*				Member functions			*/

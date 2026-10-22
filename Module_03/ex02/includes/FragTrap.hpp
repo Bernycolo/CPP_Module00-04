@@ -1,16 +1,16 @@
-#ifndef FLAGTRAP_HPP
-# define FLAGTRAP_HPP
+#ifndef FRAGTRAP_HPP
+# define FRAGTRAP_HPP
 
 # include "ClapTrap.hpp"
 
-class	FlagTrap {
+class	FragTrap : public ClapTrap {
 
 	public:
-		FlagTrap( void );
-		FlagTrap( std::string name );
-		FlagTrap( const FlagTrap& flafTrap );
-		FlagTrap& operator =( const FlagTrap& flagTrap);
-		~FlagTrap( void );
+		FragTrap( void );
+		FragTrap( std::string name );
+		FragTrap( const FragTrap& fragTrap );
+		FragTrap& operator =( const FragTrap& fragTrap );
+		~FragTrap( void );
 
 		void	highFiveGuys( void );
 
