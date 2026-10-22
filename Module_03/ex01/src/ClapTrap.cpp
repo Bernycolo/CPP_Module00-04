@@ -120,9 +120,14 @@ void				ClapTrap::attack( const std::string& target ) {
 
 void				ClapTrap::takeDamage( unsigned int amount ) {
 
+	if ( _hitPoints == 0 ) {
+		std::cout << "ClapTrap " << _name << " is dead, that's overkill!\n";
+		return ;
+	}
 	if ( amount >= _hitPoints ) {
 		_hitPoints = 0;
 		_energy = 0;
+		_attackDamage = 0;
 		std::cout << "ClapTrap " << _name << " is dead.\n";
 	}
 	else {
