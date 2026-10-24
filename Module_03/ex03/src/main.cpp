@@ -1,46 +1,48 @@
 #include "ClapTrap.hpp"
 #include "ScavTrap.hpp"
 #include "FragTrap.hpp"
+#include "DiamondTrap.hpp"
 
 int	main( void ) {
 
-	ClapTrap	gamerOne("Willy");
-	ClapTrap	gamerTwo("Bobby");
-	ClapTrap	gamerThree;
-	ScavTrap	gamerFour("May");
-	ScavTrap	gamerFive( gamerFour );
-	FragTrap	gamerSix;
+	DiamondTrap	gamerOne( "Joel" );
+	DiamondTrap gamerTwo( "Diana" );
 
-
-	std::cout << gamerOne << gamerTwo << gamerThree << gamerFour
-		<< gamerFive << gamerSix;
+	std::cout << "\n**** Players stats ****\n";
+	std::cout << gamerOne << gamerTwo;
+	
+	std::cout << "\n**** Member functions ****\n";
+	gamerOne.whoAmI();
+	gamerTwo.whoAmI();
+	gamerOne.highFiveGuys();
+	gamerTwo.highFiveGuys();
+	gamerOne.guardGate();
+	gamerTwo.guardGate();
+	
+	std::cout << "\n**** Fight Round 1 ****\n";
 	gamerOne.attack( gamerTwo.getName() );
 	gamerTwo.takeDamage( gamerOne.getAttackDamage() );
-	gamerTwo.setAttackDamage( 2 );
-	gamerTwo.attack( gamerThree.getName() );
-	gamerThree.takeDamage( gamerTwo.getAttackDamage() );
-	gamerThree.setAttackDamage( 11 );
-	gamerThree.attack( gamerOne.getName() );
-	gamerOne.takeDamage( gamerThree.getAttackDamage() );
-	gamerOne.attack( gamerThree.getName() );
-	gamerThree.takeDamage( gamerOne.getAttackDamage() );
-	gamerOne.beRepaired( 2 );
-	gamerThree.beRepaired( 3 );
-	gamerFour.guardGate();
-	gamerFour.attack( gamerThree.getName() );
-	gamerThree.takeDamage( gamerFour.getAttackDamage() );
-	gamerFive.attack( gamerFour.getName() );
-	gamerFour.takeDamage( gamerFive.getAttackDamage() );
-	gamerFour.beRepaired( 30 );
-	gamerSix.attack( gamerOne.getName() );
-	gamerOne.takeDamage( gamerSix.getAttackDamage() );
-	gamerSix.highFiveGuys();
-	gamerThree.attack( gamerSix.getName() );
-	gamerSix.takeDamage( gamerThree.getAttackDamage() );
-	gamerFive.attack( gamerSix.getName() );
-	gamerSix.takeDamage( gamerFive.getAttackDamage() );
+	gamerTwo.attack( gamerOne.getName() );
+	gamerOne.takeDamage( gamerTwo.getAttackDamage() );
+	gamerOne.attack( gamerTwo.getName() );
+	gamerTwo.takeDamage( gamerOne.getAttackDamage() );
+	gamerOne.attack( gamerTwo.getName() );
+	gamerTwo.takeDamage( gamerOne.getAttackDamage() );
+	gamerTwo.beRepaired( 20 );
+	
+	std::cout << "\n**** Players stats ****\n";
+	std::cout << gamerOne << gamerTwo << std::endl;
+	
+	std::cout << "\n**** Fight Round 2 ****\n";
+	gamerOne.attack( gamerTwo.getName() );
+	gamerTwo.takeDamage( gamerOne.getAttackDamage() );
+	gamerOne.attack( gamerTwo.getName() );
+	gamerTwo.takeDamage( gamerOne.getAttackDamage() );
+	gamerTwo.attack( gamerOne.getName() );
+	gamerOne.takeDamage( gamerTwo.getAttackDamage() );
 
-	std::cout << gamerOne << gamerTwo << gamerThree << gamerFour
-		<< gamerFive << gamerSix;
+	std::cout << "\n**** Players stats ****\n";
+	std::cout << gamerOne << gamerTwo << std::endl;
+
 	return 0;
 }
