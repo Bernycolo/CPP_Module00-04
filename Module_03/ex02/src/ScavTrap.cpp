@@ -38,7 +38,7 @@ ScavTrap&	ScavTrap::operator =( const ScavTrap& scavTrap ) {
 /*				Destructors					*/
 ScavTrap::~ScavTrap( void ) {
 
-	std::cout << "ScavTrap " << _name << " object was destroyed\n";
+	std::cout << "ScavTrap " << _name << " object destroyed\n";
 }
 
 /*				Member functions			*/
