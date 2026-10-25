@@ -62,9 +62,9 @@ ClapTrap& 			ClapTrap::operator =( const ClapTrap& clapTrap ) {
 }
 
 std::ostream&	operator <<( std::ostream& os, const ClapTrap& clapTrap ) {
-	os << "Name:\t" << clapTrap.getName() << "\nHP:\t\t"
-		<< clapTrap.getHitPoints() << "\nEnergy:\t" << clapTrap.getEnergy()
-		<< std::endl;
+	os << "Name:\t\t" << clapTrap.getName() << "\nHP:\t\t"
+		<< clapTrap.getHitPoints() << "\nEnergy:\t\t" << clapTrap.getEnergy()
+		<< "\nAttack damage:\t" << clapTrap.getAttackDamage() << std::endl;
 	return os;
 }
 
@@ -99,6 +99,8 @@ const unsigned int&	ClapTrap::getAttackDamage( void ) const {
 void				ClapTrap::setAttackDamage( unsigned int attackDamage ) {
 
 	_attackDamage = attackDamage;
+	std::cout << "ClapTrap " << _name << " takes a weapon with "
+		<< _attackDamage << " points of damage\n";
 }
 
 /*				Member functions			*/

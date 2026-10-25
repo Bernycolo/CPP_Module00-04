@@ -5,17 +5,20 @@
 int	main( void ) {
 
 	ClapTrap	gamerOne("Willy");
-	ClapTrap	gamerTwo("Bobby");
-	ClapTrap	gamerThree;
-	ScavTrap	gamerFour("May");
-	ScavTrap	gamerFive( gamerFour );
-	FragTrap	gamerSix;
+	ScavTrap	gamerTwo("Bobby");
+	FragTrap	gamerThree("Anton");
 
+	std::cout << "\n**** Players stats ****\n";
+	std::cout << gamerOne << gamerTwo << gamerThree;
 
-	std::cout << gamerOne << gamerTwo << gamerThree << gamerFour
-		<< gamerFive << gamerSix;
+	std::cout << "\n**** Round one ****\n";
 	gamerOne.attack( gamerTwo.getName() );
 	gamerTwo.takeDamage( gamerOne.getAttackDamage() );
+
+	std::cout << "\n**** Players stats ****\n";
+	std::cout << gamerOne << gamerTwo << gamerThree;
+
+	std::cout << "\n**** Round two ****\n";
 	gamerTwo.setAttackDamage( 2 );
 	gamerTwo.attack( gamerThree.getName() );
 	gamerThree.takeDamage( gamerTwo.getAttackDamage() );
@@ -24,23 +27,27 @@ int	main( void ) {
 	gamerOne.takeDamage( gamerThree.getAttackDamage() );
 	gamerOne.attack( gamerThree.getName() );
 	gamerThree.takeDamage( gamerOne.getAttackDamage() );
-	gamerOne.beRepaired( 2 );
+	gamerTwo.beRepaired( 2 );
 	gamerThree.beRepaired( 3 );
-	gamerFour.guardGate();
-	gamerFour.attack( gamerThree.getName() );
-	gamerThree.takeDamage( gamerFour.getAttackDamage() );
-	gamerFive.attack( gamerFour.getName() );
-	gamerFour.takeDamage( gamerFive.getAttackDamage() );
-	gamerFour.beRepaired( 30 );
-	gamerSix.attack( gamerOne.getName() );
-	gamerOne.takeDamage( gamerSix.getAttackDamage() );
-	gamerSix.highFiveGuys();
-	gamerThree.attack( gamerSix.getName() );
-	gamerSix.takeDamage( gamerThree.getAttackDamage() );
-	gamerFive.attack( gamerSix.getName() );
-	gamerSix.takeDamage( gamerFive.getAttackDamage() );
+	gamerTwo.guardGate();
+	gamerTwo.attack( gamerThree.getName() );
+	gamerThree.takeDamage( gamerTwo.getAttackDamage() );
+	gamerThree.attack( gamerTwo.getName() );
+	gamerTwo.takeDamage( gamerThree.getAttackDamage() );
+	gamerThree.beRepaired( 30 );
 
-	std::cout << gamerOne << gamerTwo << gamerThree << gamerFour
-		<< gamerFive << gamerSix;
+	std::cout << "\n**** Players stats ****\n";
+	std::cout << gamerOne << gamerTwo << gamerThree;
+
+	std::cout << "\n**** Round three ****\n";
+	gamerThree.attack( gamerTwo.getName() );
+	gamerTwo.takeDamage( gamerThree.getAttackDamage() );
+	gamerThree.highFiveGuys();
+	gamerThree.attack( gamerTwo.getName() );
+	gamerTwo.takeDamage( gamerThree.getAttackDamage() );
+
+	std::cout << "\n**** Players stats ****\n";
+	std::cout << gamerOne << gamerTwo << gamerThree;
+
 	return 0;
 }
