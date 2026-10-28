@@ -8,9 +8,9 @@ Cat::Cat( void )
 	std::cout << _type <<" was born\n";
 }
 
-Cat::Cat( const Cat& cat ) {
+Cat::Cat( const Cat& cat )
+	: Animal( cat ) {
 
-	_type = cat._type;
 	std::cout << _type << " copy was born\n";
 }
 

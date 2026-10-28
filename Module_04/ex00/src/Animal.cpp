@@ -32,5 +32,5 @@ const std::string&	Animal::getType( void ) const {
 
 void			Animal::makeSound( void ) const {
 
-	std::cout << "Generic sound!\n";
+	std::cout << "Meeeeck!\n";
 }
