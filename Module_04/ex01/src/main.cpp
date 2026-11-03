@@ -6,45 +6,23 @@
 #include "WrongCat.hpp"
 
 int main() {
-	
-	std::cout << "\n***************** Animal *****************\n\n";
 
-	const Animal*	meta = new Animal();
-	const Animal*	j = new Dog();
-	const Animal*	i = new Cat();
-	Dog				d;
-	Cat				c;
+	Animal*	animals[10];
 
-	std::cout << j->getType() << " " << std::endl;
-	std::cout << i->getType() << " " << std::endl;
-	std::cout << d.getType() << " " << std::endl;
-	std::cout << c.getType() << " " << std::endl;
+	for ( int k = 0; k < 10; k++ ) {
+		if ( k % 2 == 0 )
+			animals[k] = new Dog();
+		else
+			animals[k] = new Cat();
+	}
 
-	i->makeSound();
-	j->makeSound();
-	meta->makeSound();
-	d.makeSound();
-	c.makeSound();
+	std::cout << "Animal 0 es " << animals[0]->getType() << std::endl;
+	std::cout << "Animal 0 idea " << animals[0]->getType() << std::endl;
 
-	delete(i);
-	delete(j);
-	delete(meta);
 
-	std::cout << "\n***************** WrongAnimal *****************\n\n";
 
-	WrongAnimal*			meta_b = new WrongAnimal();
-	WrongAnimal*			a = new WrongCat();
-	WrongCat				w_c;
+	for ( int i = 0; i < 10; i++ )
+		delete( animals[i] );
 
-	std::cout << a->getType() << " " << std::endl;
-	std::cout << meta_b->getType() << " " << std::endl;
-	std::cout << w_c.getType() << " " << std::endl;
-
-	a->makeSound();
-	meta_b->makeSound();
-	w_c.makeSound();
-
-	delete(a);
-	delete(meta_b);
-
+	return 0;
 }

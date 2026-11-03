@@ -11,7 +11,7 @@ GREEN = \033[0;32m
 RESET = \033[0m
 
 # Files
-SRC = Animal.cpp Dog.cpp Cat.cpp WrongAnimal.cpp WrongCat.cpp main.cpp
+SRC = Animal.cpp Dog.cpp Cat.cpp WrongAnimal.cpp WrongCat.cpp Brain.cpp main.cpp
 OBJ = $(SRC:%.cpp=$(OBJ_DIR)/%.o)
 DEPFLAGS = -MMD -MP
 DEP = $(OBJ:.o=.d)

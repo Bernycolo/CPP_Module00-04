@@ -47,4 +47,5 @@ int main() {
 	delete(a);
 	delete(meta_b);
 
+	return 0;
 }
