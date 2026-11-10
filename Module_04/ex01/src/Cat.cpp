@@ -32,6 +32,11 @@ Cat::~Cat( void ) {
 	std::cout << _type << " dead\n";
 }
 
+Brain*	Cat::getBrain( void ) const {
+
+	return _brain;
+}
+
 void	Cat::makeSound( void ) const {
 
 	std::cout << "Miiiaaaauuuu!!\n";

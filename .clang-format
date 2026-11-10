@@ -1,0 +1,23 @@
+BasedOnStyle: LLVM
+Language: Cpp
+
+UseTab: Always
+TabWidth: 4
+IndentWidth: 4
+AlignConsecutiveDeclarations: true
+ContinuationIndentWidth: 4
+ColumnLimit: 120
+
+BreakBeforeBraces: Attach
+SpaceBeforeParens: ControlStatements
+SpacesInParentheses: true
+SpacesInSquareBrackets: true
+
+PointerAlignment: Left
+ReferenceAlignment: Left
+DerivePointerAlignment: false
+
+AlignConsecutiveDeclarations: true
+AlignConsecutiveAssignments: true
+AllowShortFunctionsOnASingleLine: Empty
+MaxEmptyLinesToKeep: 1

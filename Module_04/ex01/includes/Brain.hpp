@@ -11,7 +11,7 @@ class	Brain {
 		Brain& operator =( const Brain& brain );
 		~Brain( void );
 
-		std::string	ideas[100];
+		std::string	ideas[ 100 ];
 };
 
 #endif

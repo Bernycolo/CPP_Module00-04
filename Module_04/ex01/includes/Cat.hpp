@@ -12,6 +12,8 @@ class	Cat : public Animal {
 		Cat& operator =( const Cat& cat );
 		~Cat( void );
 
+		Brain*	getBrain( void ) const;
+
 		void	makeSound( void ) const;
 
 	private:
