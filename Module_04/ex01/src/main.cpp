@@ -12,10 +12,6 @@ int main() {
 	Cat		j;
 	Dog		copy_i( i );
 
-
-
-
-	
 	for ( int k = 0; k < 10; k++ ) {
 		if ( k % 2 == 0 )
 			animals[ k ] = new Dog();
@@ -39,8 +35,6 @@ int main() {
 	std::cout << "Dog copy_i idea: " << copy_i.getBrain()->ideas[ 3 ] << std::endl;
 
 	std::cout << "///////////////////////////////////////////////////////////\n";
-
-
 
 	for ( int k = 0; k < 10; k++ )
 		delete( animals[ k ] );
