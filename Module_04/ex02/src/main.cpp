@@ -11,6 +11,7 @@ int main() {
 	Dog		i;
 	Cat		j;
 	Dog		copy_i( i );
+	Cat		copy_j( j );
 
 	for ( int k = 0; k < 10; k++ ) {
 		if ( k % 2 == 0 )
@@ -33,6 +34,10 @@ int main() {
 	i.getBrain()->ideas[ 3 ] = "run";
 	std::cout << "Dog i idea: " << i.getBrain()->ideas[ 3 ] << std::endl;
 	std::cout << "Dog copy_i idea: " << copy_i.getBrain()->ideas[ 3 ] << std::endl;
+
+	j.getBrain()->ideas[ 5 ] = "run";
+	std::cout << "Cat j idea 5: " << j.getBrain()->ideas[ 5 ] << std::endl;
+	std::cout << "Cat copy_j idea 5: " << copy_j.getBrain()->ideas[ 5 ] << std::endl;
 
 	std::cout << "///////////////////////////////////////////////////////////\n";
 
