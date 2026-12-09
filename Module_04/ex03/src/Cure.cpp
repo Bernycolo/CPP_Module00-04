@@ -1,5 +1,6 @@
 #include <iostream>
 #include "Cure.hpp"
+#include "ICharacter.hpp"
 
 Cure::Cure( void )
 	: AMateria() {

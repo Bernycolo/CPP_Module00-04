@@ -15,6 +15,9 @@ class	MateriaSource : public IMateriaSource {
 		void		learnMateria( AMateria* materia );
 		AMateria*	createMateria( std::string const& type );
 
+	private:
+		AMateria*	_materias[4];
+
 };
 
 #endif
