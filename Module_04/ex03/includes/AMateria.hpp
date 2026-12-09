@@ -2,16 +2,18 @@
 # define AMATERIA_HPP
 
 # include <string>
-# include "ICharacter.hpp"
 
-class AMateria {
+class	ICharacter;
+
+class	AMateria {
 
 	protected:
+		std::string	_type;
 
 	public:
 		AMateria( void );
 		AMateria( const AMateria& amateria );
-		AMateria( std::string const & type );
+		AMateria( std::string const& type );
 		AMateria& operator =( const AMateria& amateria );
 		~AMateria( void );
 
