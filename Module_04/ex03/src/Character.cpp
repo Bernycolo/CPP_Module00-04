@@ -20,7 +20,7 @@ Character::Character( const Character& character ):
 		}
 }
 
-Character::Character( const std::string name ):
+Character::Character( std::string const& name ):
 	_name( name ) {
 
 		for ( int i = 0; i < 4; i++ )
@@ -57,6 +57,8 @@ std::string	const&	Character::getName( void ) const {
 
 void				Character::equip( AMateria* m ) {
 
+	if ( m == NULL )
+		return ;
 	for ( int i = 0; i < 4; i++ )
 		if ( _inv[i] == NULL ) {
 			_inv[i] = m;

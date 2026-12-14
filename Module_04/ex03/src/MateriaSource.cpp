@@ -35,16 +35,20 @@ MateriaSource&	MateriaSource::operator =( const MateriaSource& materiasource ) {
 MateriaSource::~MateriaSource( void ) {
 
 	for ( int i = 0; i < 4; i++ )
-		delete(_materias[i]);
+		delete( _materias[i] );
 }
 
 void			MateriaSource::learnMateria( AMateria* materia ) {
 
+	if ( materia == NULL )
+		return ;
 	for ( int i = 0; i < 4; i++ )
 		if ( _materias[i] == NULL ) {
-			_materias[i] = materia;
+			_materias[i] = materia->clone();
+			delete( materia );
 			return ;
 		}
+	delete( materia );
 }
 
 AMateria*		MateriaSource::createMateria( std::string const& type ) {
