@@ -1,12 +1,12 @@
 #include "AMateria.hpp"
 
 AMateria::AMateria( void ):
-	_type("") {
+	_type( "" ) {
 
 }
 
 AMateria::AMateria( const AMateria& amateria ):
-	_type( amateria._type) {
+	_type( amateria._type ) {
 
 }
 

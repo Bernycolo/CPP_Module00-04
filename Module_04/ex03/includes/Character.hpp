@@ -20,7 +20,7 @@ class	Character : public ICharacter {
 
 	private:
 		std::string	_name;
-		AMateria	*_inv[4];
+		AMateria	*_inv[ 4 ];
 
 };
 
